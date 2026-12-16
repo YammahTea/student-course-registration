@@ -25,6 +25,19 @@ describe('add a student', () => {
   });
 });
 
+describe('student names', () => {
+  test.each(['123', 'Omar2', '\u0661\u0662', '---', '@Omar'])('rejects %j', (name) => {
+    expect(() => system.addStudent('S001', name)).toThrow('Student name can only contain letters');
+  });
+
+  test.each(['Omar Khaled', 'Al-Daoud', "Ra'ed", 'Omar K.', '\u0639\u0645\u0631 \u062e\u0627\u0644\u062f'])(
+    'accepts %j',
+    (name) => {
+      expect(system.addStudent('S001', name).name).toBe(name);
+    },
+  );
+});
+
 describe('add a course', () => {
   test('saves the course with a code, a title and a capacity', () => {
     system.addCourse('SE301', 'Software Tools', 30);
