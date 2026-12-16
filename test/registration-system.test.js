@@ -53,3 +53,18 @@ describe('add a course', () => {
     );
   });
 });
+
+describe('display available courses', () => {
+  test('lists nothing when there are no courses', () => {
+    expect(system.availableCourses()).toEqual([]);
+  });
+
+  test('lists courses with a free seat and leaves out full ones', () => {
+    const tools = system.addCourse('SE301', 'Software Tools', 1);
+    const databases = system.addCourse('CS220', 'Databases', 2);
+    const student = system.addStudent('S001', 'Omar Khaled');
+    tools.students.push(student);
+    databases.students.push(student);
+    expect(system.availableCourses()).toEqual([databases]);
+  });
+});

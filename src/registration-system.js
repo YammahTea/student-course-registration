@@ -24,6 +24,10 @@ class RegistrationSystem {
     this.courses.set(course.code, course);
     return course;
   }
+
+  availableCourses() {
+    return [...this.courses.values()].filter((course) => !course.isFull());
+  }
 }
 
 module.exports = { RegistrationSystem };
