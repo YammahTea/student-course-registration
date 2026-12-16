@@ -102,3 +102,22 @@ describe('register a student in a course', () => {
     expect(course.students).toHaveLength(1);
   });
 });
+
+describe("display a student's registered courses", () => {
+  test('lists only the courses the student is registered in', () => {
+    system.addStudent('S001', 'Omar Khaled');
+    const tools = system.addCourse('SE301', 'Software Tools', 30);
+    system.addCourse('CS220', 'Databases', 30);
+    system.registerStudent('S001', 'SE301');
+    expect(system.registeredCourses('S001')).toEqual([tools]);
+  });
+
+  test('lists nothing for a student with no registrations', () => {
+    system.addStudent('S001', 'Omar Khaled');
+    expect(system.registeredCourses('S001')).toEqual([]);
+  });
+
+  test('rejects an unknown student', () => {
+    expect(() => system.registeredCourses('S999')).toThrow('Student S999 was not found');
+  });
+});

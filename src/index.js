@@ -46,6 +46,18 @@ const actions = [
       console.log(`Registered ${studentId.trim()} in ${course.code}: ${course.title}.`);
     },
   },
+  {
+    label: "Display a student's registered courses",
+    async run() {
+      const courses = system.registeredCourses(await rl.question('Student ID: '));
+      if (courses.length === 0) {
+        console.log('This student is not registered in any course.');
+      }
+      for (const course of courses) {
+        console.log(`${course.code}: ${course.title}`);
+      }
+    },
+  },
 ];
 
 async function main() {
