@@ -20,7 +20,9 @@ const actions = [
     async run() {
       const code = await rl.question('Course code: ');
       const title = await rl.question('Course title: ');
-      const capacity = Number(await rl.question('Capacity: '));
+      const capacityText = (await rl.question('Capacity: ')).trim();
+      // Number() alone would also accept text like "1e3" or "0x10".
+      const capacity = /^\d+$/.test(capacityText) ? Number(capacityText) : NaN;
       const course = system.addCourse(code, title, capacity);
       console.log(`Added ${course.code}: ${course.title} (capacity ${course.capacity}).`);
     },

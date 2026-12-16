@@ -10,7 +10,7 @@ The wording of each requirement comes from the project brief.
 
 | ID | Requirement | Accepted when |
 | --- | --- | --- |
-| R1 | Add a student. | The student is saved with an ID and a name. An empty field or an ID that is already used is rejected. |
+| R1 | Add a student. | The student is saved with an ID and a name. An empty field, an ID that is already used, or a name with digits or symbols is rejected. Hyphens, apostrophes and periods are allowed. |
 | R2 | Add a course. | The course is saved with a code, a title and a capacity. An empty field, a code that is already used, or a capacity that is not a whole number of at least 1 is rejected. |
 | R3 | Display available courses. | The list shows every course that still has a free seat, with the number of seats taken. Full courses are left out. |
 | R4 | Register a student in a course. | The student takes one seat. An unknown student, an unknown course, a full course or a second registration in the same course is rejected. |
