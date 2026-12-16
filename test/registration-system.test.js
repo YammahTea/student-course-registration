@@ -60,11 +60,45 @@ describe('display available courses', () => {
   });
 
   test('lists courses with a free seat and leaves out full ones', () => {
-    const tools = system.addCourse('SE301', 'Software Tools', 1);
+    system.addCourse('SE301', 'Software Tools', 1);
     const databases = system.addCourse('CS220', 'Databases', 2);
-    const student = system.addStudent('S001', 'Omar Khaled');
-    tools.students.push(student);
-    databases.students.push(student);
+    system.addStudent('S001', 'Omar Khaled');
+    system.registerStudent('S001', 'SE301');
+    system.registerStudent('S001', 'CS220');
     expect(system.availableCourses()).toEqual([databases]);
+  });
+});
+
+describe('register a student in a course', () => {
+  beforeEach(() => {
+    system.addStudent('S001', 'Omar Khaled');
+    system.addStudent('S002', 'Lina Haddad');
+    system.addCourse('SE301', 'Software Tools', 1);
+  });
+
+  test('gives the student a seat', () => {
+    const course = system.registerStudent('S001', 'SE301');
+    expect(course.students).toEqual([system.students.get('S001')]);
+  });
+
+  test('rejects an unknown student', () => {
+    expect(() => system.registerStudent('S999', 'SE301')).toThrow('Student S999 was not found');
+  });
+
+  test('rejects an unknown course', () => {
+    expect(() => system.registerStudent('S001', 'XX999')).toThrow('Course XX999 was not found');
+  });
+
+  test('rejects a second registration in the same course', () => {
+    system.registerStudent('S001', 'SE301');
+    expect(() => system.registerStudent('S001', 'SE301')).toThrow(
+      'Omar Khaled is already registered in SE301',
+    );
+  });
+
+  test('rejects a student when the course is full', () => {
+    const course = system.registerStudent('S001', 'SE301');
+    expect(() => system.registerStudent('S002', 'SE301')).toThrow('Course SE301 is full');
+    expect(course.students).toHaveLength(1);
   });
 });

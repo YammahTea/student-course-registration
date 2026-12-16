@@ -37,6 +37,15 @@ const actions = [
       }
     },
   },
+  {
+    label: 'Register a student in a course',
+    async run() {
+      const studentId = await rl.question('Student ID: ');
+      const courseCode = await rl.question('Course code: ');
+      const course = system.registerStudent(studentId, courseCode);
+      console.log(`Registered ${studentId.trim()} in ${course.code}: ${course.title}.`);
+    },
+  },
 ];
 
 async function main() {

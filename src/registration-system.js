@@ -28,6 +28,35 @@ class RegistrationSystem {
   availableCourses() {
     return [...this.courses.values()].filter((course) => !course.isFull());
   }
+
+  registerStudent(studentId, courseCode) {
+    const student = this.findStudent(studentId);
+    const course = this.findCourse(courseCode);
+    if (course.students.includes(student)) {
+      throw new Error(`${student.name} is already registered in ${course.code}`);
+    }
+    if (course.isFull()) {
+      throw new Error(`Course ${course.code} is full`);
+    }
+    course.students.push(student);
+    return course;
+  }
+
+  findStudent(id) {
+    const student = this.students.get(id.trim());
+    if (!student) {
+      throw new Error(`Student ${id.trim()} was not found`);
+    }
+    return student;
+  }
+
+  findCourse(code) {
+    const course = this.courses.get(code.trim());
+    if (!course) {
+      throw new Error(`Course ${code.trim()} was not found`);
+    }
+    return course;
+  }
 }
 
 module.exports = { RegistrationSystem };
