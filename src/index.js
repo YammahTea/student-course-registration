@@ -1,0 +1,46 @@
+const readline = require('node:readline/promises');
+const { RegistrationSystem } = require('./registration-system');
+
+const system = new RegistrationSystem();
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+rl.on('close', () => process.exit(0));
+
+const actions = [
+  {
+    label: 'Add a student',
+    async run() {
+      const id = await rl.question('Student ID: ');
+      const name = await rl.question('Student name: ');
+      const student = system.addStudent(id, name);
+      console.log(`Added ${student.name} (${student.id}).`);
+    },
+  },
+];
+
+async function main() {
+  while (true) {
+    console.log('\nStudent Course Registration System');
+    actions.forEach((action, index) => console.log(`${index + 1}. ${action.label}`));
+    console.log('0. Exit');
+
+    const choice = (await rl.question('Choose an option: ')).trim();
+    if (choice === '0') {
+      rl.close();
+      return;
+    }
+
+    const action = actions[Number(choice) - 1];
+    if (!action) {
+      console.log('Please choose a number from the menu.');
+      continue;
+    }
+
+    try {
+      await action.run();
+    } catch (error) {
+      console.log(`Error: ${error.message}`);
+    }
+  }
+}
+
+main();
