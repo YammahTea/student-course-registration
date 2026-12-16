@@ -8,6 +8,11 @@ class Course {
       throw new Error('Capacity must be a whole number of at least 1');
     }
     this.capacity = capacity;
+    this.students = [];
+  }
+
+  isFull() {
+    return this.students.length >= this.capacity;
   }
 }
 

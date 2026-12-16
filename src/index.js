@@ -25,6 +25,18 @@ const actions = [
       console.log(`Added ${course.code}: ${course.title} (capacity ${course.capacity}).`);
     },
   },
+  {
+    label: 'Display available courses',
+    run() {
+      const courses = system.availableCourses();
+      if (courses.length === 0) {
+        console.log('No courses are available.');
+      }
+      for (const course of courses) {
+        console.log(`${course.code}: ${course.title} (${course.students.length}/${course.capacity} seats taken)`);
+      }
+    },
+  },
 ];
 
 async function main() {
