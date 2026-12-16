@@ -1,0 +1,26 @@
+node_modules/
+coverage/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local only: assistant setup, working notes and course material
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+claude-security-reports/
+graphify-out/
+brain/
+materials/
+deliverables/
+GLOSSARY.md
+docs/adr/
+docs/phases/
+docs/lessons-learned.md
+.dockerignore
+.github/dependabot.yml
+.github/pull_request_template.md
+env.example.txt
