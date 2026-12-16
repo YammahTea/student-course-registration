@@ -1,8 +1,10 @@
+const { Course } = require('./course');
 const { Student } = require('./student');
 
 class RegistrationSystem {
   constructor() {
     this.students = new Map();
+    this.courses = new Map();
   }
 
   addStudent(id, name) {
@@ -12,6 +14,15 @@ class RegistrationSystem {
     }
     this.students.set(student.id, student);
     return student;
+  }
+
+  addCourse(code, title, capacity) {
+    const course = new Course(code, title, capacity);
+    if (this.courses.has(course.code)) {
+      throw new Error(`Course ${course.code} already exists`);
+    }
+    this.courses.set(course.code, course);
+    return course;
   }
 }
 
