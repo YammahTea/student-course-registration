@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontColor black
+skinparam nodesep 90
+skinparam ranksep 70
+hide circle
+
+class RegistrationSystem {
+  +addStudent(id, name): Student
+  +addCourse(code, title, capacity): Course
+  +availableCourses(): Course[]
+  +registerStudent(studentId, courseCode): Course
+  +registeredCourses(studentId): Course[]
+}
+
+class Student {
+  +id: string
+  +name: string
+}
+
+class Course {
+  +code: string
+  +title: string
+  +capacity: number
+  +isFull(): boolean
+}
+
+RegistrationSystem o-- "0..*   " Student : "  students"
+RegistrationSystem o-- "0..*   " Course : "  courses"
+Course "0..*" -right- "0..*" Student : registered students
+@enduml
