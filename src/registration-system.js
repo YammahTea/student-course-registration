@@ -42,6 +42,11 @@ class RegistrationSystem {
     return course;
   }
 
+  registeredCourses(studentId) {
+    const student = this.findStudent(studentId);
+    return [...this.courses.values()].filter((course) => course.students.includes(student));
+  }
+
   findStudent(id) {
     const student = this.students.get(id.trim());
     if (!student) {
