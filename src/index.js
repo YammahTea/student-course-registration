@@ -15,6 +15,16 @@ const actions = [
       console.log(`Added ${student.name} (${student.id}).`);
     },
   },
+  {
+    label: 'Add a course',
+    async run() {
+      const code = await rl.question('Course code: ');
+      const title = await rl.question('Course title: ');
+      const capacity = Number(await rl.question('Capacity: '));
+      const course = system.addCourse(code, title, capacity);
+      console.log(`Added ${course.code}: ${course.title} (capacity ${course.capacity}).`);
+    },
+  },
 ];
 
 async function main() {
